@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FIT Swim Workbench</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/fit-file-parser@1.9.0/dist/fit-file-parser.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div>
+        <p class="eyebrow">FIT Swim Workbench</p>
+        <h1>Upload, adjust, and review swim workouts.</h1>
+        <p class="subhead">
+          Inspect heart rate, stroke cadence, and device metadata. Apply timing and pool-length
+          adjustments before exporting a JSON audit of your edits.
+        </p>
+      </div>
+      <div class="status-pill" id="status-pill">No file loaded</div>
+    </header>
+
+    <main class="grid">
+      <section class="card" aria-labelledby="upload-title">
+        <h2 id="upload-title">1. Upload FIT file</h2>
+        <label class="upload" for="fit-upload">
+          <input id="fit-upload" type="file" accept=".fit" />
+          <span>Drag & drop or click to select a FIT file</span>
+        </label>
+        <div class="info" id="parse-status">Waiting for file.</div>
+        <div class="info error" id="parse-error" hidden></div>
+      </section>
+
+      <section class="card" aria-labelledby="summary-title">
+        <h2 id="summary-title">2. Swim summary</h2>
+        <div class="summary-grid">
+          <div>
+            <p class="label">Device</p>
+            <p class="value" id="summary-device">—</p>
+          </div>
+          <div>
+            <p class="label">Sport</p>
+            <p class="value" id="summary-sport">—</p>
+          </div>
+          <div>
+            <p class="label">Start</p>
+            <p class="value" id="summary-start">—</p>
+          </div>
+          <div>
+            <p class="label">Total time</p>
+            <p class="value" id="summary-time">—</p>
+          </div>
+          <div>
+            <p class="label">Total distance</p>
+            <p class="value" id="summary-distance">—</p>
+          </div>
+          <div>
+            <p class="label">Pool length</p>
+            <p class="value" id="summary-pool">—</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="edit-title">
+        <h2 id="edit-title">3. Adjustments</h2>
+        <form id="edit-form">
+          <label>
+            Start date/time
+            <input type="datetime-local" id="edit-start" />
+          </label>
+          <label>
+            Pool length (meters)
+            <input type="number" min="10" max="200" step="0.5" id="edit-pool" />
+          </label>
+          <label>
+            Trim start (seconds)
+            <input type="range" min="0" max="0" step="1" id="trim-start" />
+          </label>
+          <label>
+            Trim end (seconds)
+            <input type="range" min="0" max="0" step="1" id="trim-end" />
+          </label>
+          <div class="inline">
+            <button type="button" id="apply-edits">Apply edits</button>
+            <button type="button" id="download-json" disabled>Download JSON</button>
+          </div>
+        </form>
+        <p class="info">FIT re-encoding is not yet supported; export is a JSON audit of edits.</p>
+      </section>
+
+      <section class="card wide" aria-labelledby="charts-title">
+        <div class="chart-header">
+          <div>
+            <h2 id="charts-title">4. Heart rate & swim metrics</h2>
+            <p class="subhead">Filtered to the selected trim window.</p>
+          </div>
+          <div class="pill-group">
+            <span class="pill" id="pill-hr">HR points: 0</span>
+            <span class="pill" id="pill-stroke">Stroke cadence: 0</span>
+          </div>
+        </div>
+        <div class="chart-grid">
+          <canvas id="hr-chart" aria-label="Heart rate over time" role="img"></canvas>
+          <canvas id="cadence-chart" aria-label="Stroke cadence over time" role="img"></canvas>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
