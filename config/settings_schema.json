@@ -1,0 +1,25 @@
+[
+  {
+    "name": "Theme settings",
+    "settings": [
+      {
+        "type": "color",
+        "id": "accent_color",
+        "label": "Accent color",
+        "default": "#6C5CE7"
+      },
+      {
+        "type": "color",
+        "id": "background_color",
+        "label": "Background color",
+        "default": "#0B0C10"
+      },
+      {
+        "type": "color",
+        "id": "surface_color",
+        "label": "Surface color",
+        "default": "#151922"
+      }
+    ]
+  }
+]
