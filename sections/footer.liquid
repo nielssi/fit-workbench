@@ -1,0 +1,53 @@
+<section class="site-footer">
+  <div class="page-width footer__grid">
+    <div>
+      <div class="footer__brand">
+        <span class="brand-mark">SL</span>
+        <span class="brand-name">Supplogic</span>
+      </div>
+      <p class="muted">Precision supplements personalized to your goals, biometrics, and training data.</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#formula">Formulas</a></li>
+        <li><a href="#results">Results</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Shipping</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">Privacy</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Get updates</h4>
+      <p class="muted">Weekly performance insights and product drops.</p>
+      <div class="newsletter">
+        <input type="email" placeholder="Enter your email">
+        <button class="btn btn--primary">Join</button>
+      </div>
+    </div>
+  </div>
+  <div class="page-width footer__bottom">
+    <span class="muted">© {{ 'now' | date: '%Y' }} Supplogic. All rights reserved.</span>
+  </div>
+
+  {% schema %}
+  {
+    "name": "Footer",
+    "settings": [],
+    "blocks": [
+      {
+        "type": "@app",
+        "name": "App block"
+      }
+    ]
+  }
+  {% endschema %}
+</section>
